@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ape Board — Multi-Chain DeFi Portfolio Tracker: How to Use, Supported Chains &amp; Features (2026)</title>
+  <meta name="description" content="Complete Ape Board guide (2026): how Ape Board tracks DeFi positions across 20+ chains in one dashboard, LP positions, yield farming, lending, NFT portfolio, wallet analysis, supported protocols, and how it compares to DeBank and Zapper for multi-chain DeFi tracking.">
+  <meta name="author" content="Crypto Finance Experts">
+  <link rel="canonical" href="https://apeboard-guide.example.com/">
+  <link rel="icon" type="image/png" href="apeboard.logo.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://apeboard-guide.example.com/">
+  <meta property="og:title" content="Ape Board — Multi-Chain DeFi Portfolio Tracker Guide (2026)">
+  <meta property="og:description" content="Practical Ape Board guide: multi-chain DeFi tracking, LP positions, yield farms, lending, NFT portfolio, and comparison with DeBank and Zapper.">
+  <meta property="og:image" content="cover.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ape Board DeFi Portfolio Tracker Guide (2026)">
+  <meta name="twitter:description" content="How Ape Board tracks multi-chain DeFi positions, LP farms, lending, NFTs, and wallet analytics across 20+ blockchains.">
+
+  <style>
+    :root {
+      --p:    #8B5CF6;
+      --p2:   #7C3AED;
+      --p3:   #6D28D9;
+      --pa:   #A78BFA;
+      --pb:   #DDD6FE;
+
+      /* cyan accent — data/analytics */
+      --c:    #06B6D4;
+      --ca:   #22D3EE;
+      --cb:   #A5F3FC;
+
+      --ink:   #F8F5FF;
+      --sub:   #DDD6FE;
+      --muted: #94A3B8;
+      --dim:   #64748B;
+
+      --bg:    #06040F;
+      --card:  rgba(255,255,255,.026);
+      --line:  rgba(255,255,255,.065);
+      --lp:    rgba(139,92,246,.14);
+      --lc:    rgba(6,182,212,.10);
+
+      --ok:    #34D399;
+      --warn:  #FBBF24;
+      --err:   #F87171;
+
+      --r:  12px;
+      --rl: 18px;
+      --gap: 1.2rem;
+      --sh: 0 8px 32px rgba(0,0,0,.68);
+      --shp: 0 4px 26px rgba(139,92,246,.14);
+      --shc: 0 4px 20px rgba(6,182,212,.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    html { scroll-behavior: smooth }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 960px 540px at 0%   0%,  rgba(124,58,237,.11), transparent 55%),
+        radial-gradient(ellipse 700px 420px at 100% 8%,  rgba(6,182,212,.06),  transparent 50%),
+        radial-gradient(ellipse 600px 380px at 50%  97%, rgba(109,40,217,.08), transparent 55%);
+      color: var(--muted);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--pa); text-decoration: none }
+    a:hover { text-decoration: underline }
+    img { max-width: 100%; height: auto; display: block }
+    strong { color: #EDE9FE; font-weight: 600 }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.4rem }
+
+    h1,h2,h3,h4 { color: var(--ink); line-height: 1.25 }
+    h1 { font-size: clamp(2rem,5vw,3.2rem); font-weight: 800; letter-spacing: -.5px }
+    h2 { font-size: clamp(1.25rem,2.5vw,1.75rem); font-weight: 700; margin-top: 1.8rem; padding-top: .7rem; border-top: 1px solid var(--line) }
+    h3 { font-size: 1.08rem; font-weight: 700; color: var(--sub) }
+    p,li,td,th { font-size: 1rem; line-height: 1.75 }
+    .lead { font-size: 1.08rem; color: #C4B5FD }
+
+    /* ── HERO ── */
+    header.hero {
+      padding: clamp(2.5rem,6vw,5.5rem) 0 clamp(2rem,4vw,3.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-card {
+      background: rgba(124,58,237,.05);
+      border: 1px solid var(--lp);
+      border-radius: var(--rl);
+      padding: clamp(1.5rem,3.5vw,2.6rem);
+      box-shadow: var(--sh), var(--shp);
+      position: relative; overflow: hidden;
+    }
+    /* purple-to-cyan shimmer */
+    .hero-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg,
+        transparent 4%,
+        rgba(167,139,250,.50) 25%,
+        rgba(139,92,246,.85) 42%,
+        rgba(34,211,238,.65) 58%,
+        rgba(167,139,250,.50) 75%,
+        transparent 96%
+      );
+    }
+
+    .brand-row { display: flex; align-items: center; gap: .95rem; margin-bottom: 1rem }
+    .brand-logo {
+      width: 56px; height: 56px; border-radius: 14px;
+      border: 1px solid rgba(139,92,246,.30);
+      background: rgba(124,58,237,.12);
+      padding: .3rem; object-fit: contain;
+      box-shadow: 0 4px 18px rgba(139,92,246,.22);
+      flex: 0 0 auto;
+    }
+    .brand-label { color: var(--dim); font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .4px }
+    .brand-sub   { color: var(--muted); font-size: .85rem }
+
+    /* ── CTA ── */
+    .cta-center { display: flex; justify-content: center; margin-top: 2.2rem }
+    .cta {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 40%, #7C3AED 76%, #6D28D9 100%);
+      color: #fff;
+      padding: 1.2rem 3.2rem;
+      border-radius: 16px;
+      font-weight: 900; font-size: 1.15rem; letter-spacing: .15px;
+      box-shadow:
+        0 0 0 1px rgba(139,92,246,.28),
+        0 0 38px rgba(139,92,246,.38),
+        0 8px 24px rgba(124,58,237,.30),
+        0 22px 50px rgba(109,40,217,.24);
+      border: none; cursor: pointer; text-decoration: none;
+      transition: transform .18s, box-shadow .18s, filter .18s;
+    }
+    .cta:hover {
+      transform: translateY(-3px) scale(1.025); filter: brightness(1.08);
+      color: #fff; text-decoration: none;
+      box-shadow:
+        0 0 0 1px rgba(139,92,246,.44),
+        0 0 54px rgba(139,92,246,.52),
+        0 10px 32px rgba(124,58,237,.42),
+        0 28px 60px rgba(109,40,217,.32);
+    }
+
+    /* ── NOTE ── */
+    .note {
+      border-left: 3px solid var(--pa);
+      padding: .85rem 1rem;
+      background: rgba(124,58,237,.07);
+      border-radius: 0 9px 9px 0;
+      color: var(--sub); margin-top: 1rem;
+    }
+    .note.cyan {
+      border-left-color: var(--ca);
+      background: rgba(6,182,212,.07);
+      color: var(--cb);
+    }
+
+    /* ── STEPS ── */
+    section.step-guide {
+      padding: clamp(2rem,5vw,3.5rem) 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .steps { display: grid; gap: var(--gap); grid-template-columns: 1fr }
+    .step {
+      background: var(--card); border: 1px solid var(--line);
+      border-top: 2px solid rgba(139,92,246,.28); border-radius: var(--r);
+      padding: 1.25rem; box-shadow: var(--sh); transition: transform .18s, box-shadow .18s;
+    }
+    .step:hover { transform: translateY(-3px); box-shadow: var(--sh), var(--shp) }
+    .step .icon {
+      width: 44px; height: 44px; border-radius: 9px;
+      display: inline-grid; place-items: center;
+      background: rgba(124,58,237,.12); margin-bottom: .65rem;
+      font-weight: 800; font-size: .92rem; color: var(--pa);
+      border: 1px solid rgba(139,92,246,.22);
+    }
+
+    /* ── CARD ── */
+    main { padding-top: .5rem }
+    main .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 1.5rem; margin: 1.2rem 0; box-shadow: var(--sh);
+    }
+    main .card > h2:first-child { margin-top: 0; border-top: none; padding-top: 0 }
+
+    /* ── TOC ── */
+    .toc { border: 1px solid var(--lp); background: rgba(124,58,237,.05); border-radius: var(--r); padding: 1.1rem 1.3rem }
+    .toc strong { color: var(--ink) }
+    .toc ul { margin: .5rem 0 0; padding-left: 1.1rem }
+    .toc li { margin: .28rem 0; font-size: .96rem }
+    .toc a { font-weight: 600 }
+
+    /* ── CALLOUT GRID ── */
+    .callout-grid { display: grid; gap: var(--gap); grid-template-columns: 1fr; margin-top: .8rem }
+    .mini { background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem }
+    .mini h3 { margin-bottom: .35rem }
+    .kpi-badges { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem }
+    .kpi-badges span {
+      border: 1px solid rgba(139,92,246,.22); background: rgba(124,58,237,.08);
+      color: var(--sub); padding: .26rem .54rem;
+      border-radius: 999px; font-size: .87rem; font-weight: 600;
+    }
+    .kpi-badges span.cyan {
+      border-color: rgba(6,182,212,.22); background: rgba(6,182,212,.08);
+      color: var(--ca);
+    }
+
+    /* ── DASHBOARD MOCK — unique design element ── */
+    .dashboard {
+      margin-top: 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      font-size: .9rem;
+    }
+    /* top bar */
+    .db-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .7rem 1.1rem;
+      background: rgba(139,92,246,.07);
+      border-bottom: 1px solid var(--line);
+    }
+    .db-title { font-weight: 800; color: var(--ink); font-size: .92rem }
+    .db-total { font-weight: 900; font-size: 1.18rem; color: var(--pa) }
+    .db-change { font-size: .82rem; font-weight: 700; padding: .18rem .5rem; border-radius: 999px }
+    .db-change.up   { background: rgba(52,211,153,.12); color: #34D399 }
+    .db-change.down { background: rgba(248,113,113,.12); color: var(--err) }
+
+    /* allocation bar */
+    .db-alloc {
+      padding: .75rem 1.1rem;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .db-alloc-label { font-size: .76rem; color: var(--dim); font-weight: 600; text-transform: uppercase; letter-spacing: .3px; margin-bottom: .45rem }
+    .db-alloc-track {
+      height: 10px; border-radius: 999px; overflow: hidden; display: flex;
+    }
+    .db-alloc-seg { height: 100% }
+    .db-alloc-legend {
+      display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .55rem;
+    }
+    .db-alloc-item { display: flex; align-items: center; gap: .28rem; font-size: .78rem }
+    .db-alloc-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto }
+
+    /* position rows */
+    .db-section-label {
+      padding: .5rem 1.1rem .3rem;
+      font-size: .74rem; font-weight: 700; color: var(--dim);
+      text-transform: uppercase; letter-spacing: .4px;
+      background: rgba(255,255,255,.012);
+      border-top: 1px solid rgba(255,255,255,.04);
+    }
+    .db-row {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .52rem 1.1rem;
+      border-bottom: 1px solid rgba(255,255,255,.035);
+      transition: background .12s;
+    }
+    .db-row:hover { background: rgba(139,92,246,.04) }
+    .db-row:last-child { border-bottom: none }
+    .db-row-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: grid; place-items: center; font-size: .85rem;
+      flex: 0 0 auto;
+    }
+    .db-row-name { flex: 1; color: var(--ink); font-weight: 600; font-size: .88rem }
+    .db-row-chain { font-size: .74rem; color: var(--dim); margin-top: .05rem }
+    .db-row-type { font-size: .74rem; font-weight: 700; padding: .12rem .4rem; border-radius: 5px }
+    .type-wallet { background: rgba(139,92,246,.12); color: var(--pa) }
+    .type-lp     { background: rgba(34,211,238,.10);  color: var(--ca) }
+    .type-farm   { background: rgba(52,211,153,.10);  color: #34D399 }
+    .type-lend   { background: rgba(251,191,36,.10);  color: var(--warn) }
+    .db-row-val  { text-align: right; font-weight: 700; color: var(--ink); font-size: .9rem; min-width: 72px }
+    .db-row-apy  { text-align: right; font-size: .78rem; color: #34D399; min-width: 55px }
+
+    /* ── CHAIN BADGES ── */
+    .chain-grid { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem }
+    .chain {
+      background: rgba(255,255,255,.03); border: 1px solid var(--line);
+      border-radius: 8px; padding: .38rem .75rem;
+      font-size: .9rem; font-weight: 600; color: #CBD5E1;
+    }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; border-radius: var(--r); border: 1px solid var(--line) }
+    table { width: 100%; border-collapse: collapse; min-width: 480px }
+    th,td { padding: .8rem .95rem; border-bottom: 1px solid var(--line); text-align: left }
+    th { background: rgba(124,58,237,.07); color: var(--ink); font-weight: 700; font-size: .92rem }
+    tr.hi { background: rgba(124,58,237,.04) }
+    tr:hover td { background: rgba(255,255,255,.016) }
+    tr:last-child td { border-bottom: none }
+    .ok  { color: var(--ok)  }
+    .warn{ color: var(--warn) }
+    .err { color: var(--err)  }
+
+    /* ── EEAT ── */
+    .eeat { background: var(--card); border: 1px solid var(--lp); border-radius: var(--r); padding: 1.5rem; box-shadow: var(--sh) }
+    .eeat > h2:first-child { margin-top: 0; border-top: none; padding-top: 0 }
+
+    /* ── FAQ ── */
+    .faq-item { border-bottom: 1px solid var(--line); padding: .9rem 0 }
+    .faq-item:last-child { border-bottom: none }
+    .faq-button { all: unset; display: flex; justify-content: space-between; align-items: flex-start; width: 100%; cursor: pointer; gap: 1rem }
+    .faq-button:focus-visible { outline: 2px solid var(--p); border-radius: 4px }
+    .faq-button h3 { margin: 0; font-weight: 700; font-size: 1rem; line-height: 1.4 }
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height .26s ease }
+    .faq-content.open { padding-top: .65rem }
+    .faq-plus { font-weight: 800; font-size: 1.35rem; color: var(--pa); flex: 0 0 auto; line-height: 1; transition: transform .2s }
+    .faq-button[aria-expanded="true"] .faq-plus { transform: rotate(45deg) }
+
+    @media(min-width:860px){
+      .steps { grid-template-columns: repeat(4,1fr) }
+      .callout-grid { grid-template-columns: 1fr 1fr }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero" role="banner">
+  <div class="container">
+    <div class="hero-card">
+      <div class="brand-row">
+        <img class="brand-logo" src="apeboard.logo.png" alt="Ape Board logo">
+        <div>
+          <div class="brand-label">Multi-Chain DeFi Portfolio Tracker</div>
+          <div class="brand-sub">20+ Chains · LP Positions · Yield Farms · Lending · NFTs · Wallet Analytics</div>
+        </div>
+      </div>
+
+      <h1>Ape Board</h1>
+      <p class="lead" style="margin-top:.75rem">
+        The complete guide to <strong>Ape Board</strong> — the multi-chain
+        <strong>DeFi portfolio dashboard</strong> that aggregates every position
+        you hold across <strong>20+ blockchains</strong> into a single real-time view.
+        Understand how Ape Board tracks your
+        <strong>wallet holdings, LP positions, yield farms, lending deposits,
+        borrowed debt, and NFT portfolio</strong> simultaneously —
+        turning the chaos of multi-chain DeFi into a single
+        <strong>clean, readable dashboard</strong>
+        that shows your true net worth, unrealised P&amp;L,
+        pending rewards, and protocol exposure
+        without requiring manual tracking or spreadsheets.
+      </p>
+
+      <div class="cta-center">
+        <a href="#" class="cta" aria-label="Open Ape Board">
+          <span>📊</span> Open Ape Board
+        </a>
+      </div>
+
+      <div class="note cyan">
+        <strong>Read-only dashboard — no approvals needed:</strong> Ape Board is a
+        pure analytics platform. It reads public blockchain data to display your positions
+        — it never asks for token approvals, private keys, or seed phrases.
+        Simply enter your wallet address (or connect read-only) and instantly see
+        your entire DeFi portfolio across every supported chain.
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STEPS -->
+<section class="step-guide" aria-labelledby="how-works">
+  <div class="container">
+    <h2 id="how-works" style="margin-top:0;border-top:none;padding-top:0">
+      How to Use Ape Board: Enter Wallet → View All Positions → Analyse → Track Over Time
+    </h2>
+    <div class="steps" role="list">
+      <article class="step" role="listitem">
+        <div class="icon">01</div>
+        <h3>Enter any wallet address</h3>
+        <p>Paste any Ethereum, BSC, Solana, Polygon, or other supported chain wallet address — or connect your wallet in read-only mode. Ape Board queries every supported protocol across all chains for positions associated with that address.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="icon">02</div>
+        <h3>See every position in one view</h3>
+        <p>Your complete DeFi picture loads in seconds: token holdings by chain, LP positions with current values and IL estimates, active yield farms with pending rewards, lending deposits and borrowed positions, and your NFT collection with floor value estimates.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="icon">03</div>
+        <h3>Analyse exposure and performance</h3>
+        <p>Ape Board breaks down your portfolio by asset type, chain, and protocol — showing concentration, yield rates, and unrealised P&amp;L. Identify over-exposure to specific chains or protocols, track pending harvest rewards, and see your true health factor across lending positions.</p>
+      </article>
+      <article class="step" role="listitem">
+        <div class="icon">04</div>
+        <h3>Track multiple wallets and history</h3>
+        <p>Add multiple wallet addresses to compare portfolios or track related wallets simultaneously. View historical portfolio value over time to understand performance trends and spot positions that have grown or shrunk since entry.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="container" role="main">
+
+  <section class="card toc" aria-label="Table of Contents">
+    <strong>On this page — Ape Board:</strong>
+    <ul>
+      <li><a href="#overview">What is Ape Board and why multi-chain DeFi tracking matters</a></li>
+      <li><a href="#dashboard">The Ape Board dashboard: walkthrough of every panel</a></li>
+      <li><a href="#position-types">Position types tracked: wallets, LP, farms, lending, NFTs</a></li>
+      <li><a href="#chains">Supported chains and protocols</a></li>
+      <li><a href="#features">Key features: portfolio analytics, impermanent loss, pending rewards</a></li>
+      <li><a href="#how-to-use">How to use Ape Board: step-by-step walkthrough</a></li>
+      <li><a href="#safety">Privacy and security: what Ape Board can and cannot see</a></li>
+      <li><a href="#comparison">Ape Board vs DeBank vs Zapper vs Zerion: DeFi tracker comparison</a></li>
+      <li><a href="#best-practices">Best practices for DeFi portfolio tracking</a></li>
+      <li><a href="#troubleshooting">Troubleshooting: missing positions, wrong values, unsupported protocols</a></li>
+      <li><a href="#eeat">Authoritative sources &amp; references</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="card" id="overview">
+    <h2>What Is Ape Board and Why Multi-Chain DeFi Tracking Matters</h2>
+    <p>
+      <strong>Ape Board</strong> is a free, read-only DeFi portfolio tracker that aggregates
+      positions across blockchains — solving one of DeFi's most persistent user experience
+      problems: the fact that a typical active DeFi participant has funds spread across
+      5–15 different protocols on 3–6 different chains, with no single interface
+      showing the complete picture.
+    </p>
+    <p>
+      Without a tool like Ape Board, tracking your DeFi portfolio means logging into
+      each protocol separately, manually recording values in a spreadsheet,
+      and doing mental arithmetic to understand your true net worth.
+      Ape Board eliminates all of this — one wallet address gives you
+      a real-time dashboard of everything, everywhere, at once.
+    </p>
+
+    <div class="callout-grid">
+      <div class="mini">
+        <h3>For multi-chain DeFi users</h3>
+        <p style="color:var(--muted)">See your entire portfolio — across Ethereum, BNB Chain, Polygon, Arbitrum, Avalanche, Solana, and 15+ more chains — in one view. Know your true net worth at any moment without visiting a dozen protocol dashboards or maintaining a spreadsheet.</p>
+        <div class="kpi-badges"><span>20+ chains</span><span>Real-time values</span><span>Single dashboard</span></div>
+      </div>
+      <div class="mini">
+        <h3>For LP and yield farmers</h3>
+        <p style="color:var(--muted)">Track LP position values, impermanent loss vs holding, pending harvest rewards, and farming APY across all active farms simultaneously. Never miss a reward claim or forget an active position again.</p>
+        <div class="kpi-badges"><span>IL tracking</span><span>Pending rewards</span><span>Farm APY display</span></div>
+      </div>
+      <div class="mini">
+        <h3>For lending protocol users</h3>
+        <p style="color:var(--muted)">Monitor your supply positions, borrowed amounts, health factors, and liquidation prices across every lending protocol (Aave, Compound, Venus, Benqi) simultaneously. A critical safety feature for users with leveraged lending positions.</p>
+        <div class="kpi-badges"><span>Health factor</span><span>Liquidation price</span><span>Multi-protocol</span></div>
+      </div>
+      <div class="mini">
+        <h3>For NFT collectors</h3>
+        <p style="color:var(--muted)">View your NFT holdings alongside your DeFi positions — collection floor prices, total estimated portfolio value, and per-NFT valuation in a unified portfolio view. See how NFT value compares to your DeFi positions as part of your total crypto net worth.</p>
+        <div class="kpi-badges"><span>Floor price estimates</span><span>Collection overview</span><span>Unified net worth</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="card" id="dashboard">
+    <h2>The Ape Board Dashboard: Walkthrough of Every Panel</h2>
+    <p>
+      Ape Board's dashboard presents your portfolio in a structured, scannable layout.
+      Understanding what each section shows helps you extract maximum value from the tool.
+    </p>
+
+    <!-- Dashboard mock — unique design element -->
+    <h3 style="margin-top:1.1rem;margin-bottom:.5rem">Illustrative portfolio dashboard — example multi-chain DeFi wallet</h3>
+
+    <div class="dashboard" role="img" aria-label="Illustrative Ape Board dashboard showing portfolio breakdown">
+      <!-- top bar -->
+      <div class="db-topbar">
+        <div>
+          <div class="db-title">Portfolio Overview</div>
+          <div style="font-size:.78rem;color:var(--dim);margin-top:.1rem">0x71C7…3aF4 · 6 chains · last updated 12s ago</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.7rem">
+          <div class="db-total">$48,392.14</div>
+          <div class="db-change up">+2.4% 24h</div>
+        </div>
+      </div>
+
+      <!-- allocation bar -->
+      <div class="db-alloc">
+        <div class="db-alloc-label">Asset allocation by type</div>
+        <div class="db-alloc-track">
+          <div class="db-alloc-seg" style="width:38%;background:#8B5CF6"></div>
+          <div class="db-alloc-seg" style="width:26%;background:#06B6D4"></div>
+          <div class="db-alloc-seg" style="width:18%;background:#34D399"></div>
+          <div class="db-alloc-seg" style="width:11%;background:#F59E0B"></div>
+          <div class="db-alloc-seg" style="width:7%;background:#F87171"></div>
+        </div>
+        <div class="db-alloc-legend">
+          <div class="db-alloc-item"><div class="db-alloc-dot" style="background:#8B5CF6"></div><span style="color:var(--muted)">Wallet tokens 38%</span></div>
+          <div class="db-alloc-item"><div class="db-alloc-dot" style="background:#06B6D4"></div><span style="color:var(--muted)">LP positions 26%</span></div>
+          <div class="db-alloc-item"><div class="db-alloc-dot" style="background:#34D399"></div><span style="color:var(--muted)">Yield farms 18%</span></div>
+          <div class="db-alloc-item"><div class="db-alloc-dot" style="background:#F59E0B"></div><span style="color:var(--muted)">Lending 11%</span></div>
+          <div class="db-alloc-item"><div class="db-alloc-dot" style="background:#F87171"></div><span style="color:var(--muted)">NFTs 7%</span></div>
+        </div>
+      </div>
+
+      <!-- wallet tokens -->
+      <div class="db-section-label">Wallet Tokens</div>
+      <div class="db-row">
+        <div class="db-row-icon" style="background:rgba(139,92,246,.12)">Ξ</div>
+        <div>
+          <div class="db-row-name">Ethereum (ETH)</div>
+          <div class="db-row-chain">Ethereum mainnet</div>
+        </div>
+        <span class="db-row-type type-wallet">WALLET</span>
+        <div class="db-row-val">$12,840</div>
+        <div class="db-row-apy" style="color:var(--dim)">—</div>
+      </div>
+      <div class="db-row">
+        <div class="db-row-icon" style="background:rgba(6,182,212,.10)">◎</div>
+        <div>
+          <div class="db-row-name">USDC</div>
+          <div class="db-row-chain">Arbitrum One</div>
+        </div>
+        <span class="db-row-type type-wallet">WALLET</span>
+        <div class="db-row-val">$5,503</div>
+        <div class="db-row-apy" style="color:var(--dim)">—</div>
+      </div>
+
+      <!-- LP positions -->
+      <div class="db-section-label">LP Positions</div>
+      <div class="db-row">
+        <div class="db-row-icon" style="background:rgba(34,211,238,.10)">⇌</div>
+        <div>
+          <div class="db-row-name">ETH / USDC 0.05%</div>
+          <div class="db-row-chain">Uniswap V3 · Ethereum</div>
+        </div>
+        <span class="db-row-type type-lp">LP</span>
+        <div class="db-row-val">$8,214</div>
+        <div class="db-row-apy">4.2% APR</div>
+      </div>
+      <div class="db-row">
+        <div class="db-row-icon" style="background:rgba(34,211,238,.10)">⇌</div>
+        <div>
+          <div class="db-row-name">BNB / BUSD</div>
+          <div class="db-row-chain">PancakeSwap · BNB Chain</div>
+        </div>
+        <span class="db-row-type type-lp">LP</span>
+        <div class="db-row-val">$4,387</div>
+        <div class="db-row-apy">8.7% APR</div>
+      </div>
+
+      <!-- yield farms -->
+      <div class="db-section-label">Yield Farms · Pending: $124.50</div>
+      <div class="db-row">
+        <div class="db-row-icon" style="background:rgba(52,211,153,.10)">🌾</div>
+        <div>
+          <div class="db-row-name">CAKE-BNB LP Farm</div>
+          <div class="db-row-chain">PancakeSwap · BNB Chain · +$38.20 CAKE</div>
+        </div>
+        <span class="db-row-type type-farm">FARM</span>
+        <div class="db-row-val">$3,920</div>
+        <div class="db-row-apy">22.4% APY</div>
+      </div>
+
+      <!-- lending -->
+      <div class="db-section-label">Lending / Borrowing</div>
+      <div class="db-row">
+        <div class="db-row-icon" style="background:rgba(251,191,36,.10)">⬆</div>
+        <div>
+          <div class="db-row-name">USDC Supply — Aave V3</div>
+          <div class="db-row-chain">Polygon · Health factor: 2.4</div>
+        </div>
+        <span class="db-row-type type-lend">LEND</span>
+        <div class="db-row-val">$5,200</div>
+        <div class="db-row-apy">3.1% APY</div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:1.2rem">
+      <strong>The allocation bar is the most useful single view:</strong>
+      The coloured allocation bar at the top of the dashboard instantly shows
+      how your portfolio is distributed across position types —
+      wallet tokens vs LP vs farms vs lending vs NFTs.
+      A portfolio with 80%+ in yield farms and only 5% in wallet tokens
+      has very different liquidity and risk characteristics than one
+      with 60% in wallet tokens. Ape Board makes this instantly visible.
+    </div>
+  </section>
+
+  <!-- POSITION TYPES -->
+  <section class="card" id="position-types">
+    <h2>Position Types Tracked: Wallets, LP, Farms, Lending, and NFTs</h2>
+
+    <div class="table-wrap">
+      <table aria-label="Position types in Ape Board">
+        <thead>
+          <tr><th>Position type</th><th>What Ape Board shows</th><th>Key metric to watch</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi">
+            <td>Wallet tokens</td>
+            <td>All ERC-20, BEP-20, SPL, and native chain tokens held in your wallet — with current USD value, 24h price change, and chain breakdown</td>
+            <td>Concentration by asset — alerts to over-exposure in any single token</td>
+          </tr>
+          <tr>
+            <td>LP positions</td>
+            <td>Active liquidity positions on Uniswap, PancakeSwap, Curve, Balancer, and 100+ DEXs — showing current value, token composition, fee income, and impermanent loss estimate vs holding</td>
+            <td>Impermanent loss vs fee income — is the LP position profitable vs just holding the tokens?</td>
+          </tr>
+          <tr class="hi">
+            <td>Yield farms</td>
+            <td>Active farm positions across all supported protocols — showing staked LP value, farming APY, and pending unclaimed reward tokens with their current USD value</td>
+            <td>Pending rewards USD value — when to harvest for optimal compounding</td>
+          </tr>
+          <tr>
+            <td>Lending / borrowing</td>
+            <td>Supplied assets and borrowed positions across Aave, Compound, Venus, Benqi, and other lending protocols — with current health factor, liquidation price, and interest rates</td>
+            <td>Health factor — must stay above 1.0; monitor when approaching 1.5 for safety</td>
+          </tr>
+          <tr class="hi">
+            <td>NFT portfolio</td>
+            <td>ERC-721 and ERC-1155 holdings with collection-level floor price estimates and total estimated portfolio value</td>
+            <td>Total estimated NFT value as % of portfolio — liquidity risk assessment</td>
+          </tr>
+          <tr>
+            <td>Cross-chain summary</td>
+            <td>Aggregate view of all positions broken down by chain — shows which chains hold the most value and where your gas needs are</td>
+            <td>Chain concentration — diversification across chains reduces correlated risk</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHAINS -->
+  <section class="card" id="chains">
+    <h2>Supported Chains and Protocols on Ape Board</h2>
+
+    <div class="chain-grid" role="list" aria-label="Supported chains">
+      <span class="chain">Ethereum</span>
+      <span class="chain">BNB Chain</span>
+      <span class="chain">Polygon</span>
+      <span class="chain">Arbitrum</span>
+      <span class="chain">Optimism</span>
+      <span class="chain">Avalanche</span>
+      <span class="chain">Fantom</span>
+      <span class="chain">Solana</span>
+      <span class="chain">Cronos</span>
+      <span class="chain">Harmony</span>
+      <span class="chain">Moonriver</span>
+      <span class="chain">Aurora</span>
+      <span class="chain">Celo</span>
+      <span class="chain">Gnosis</span>
+      <span class="chain">Base</span>
+      <span class="chain">+ more</span>
+    </div>
+
+    <div class="callout-grid" style="margin-top:1rem">
+      <div class="mini">
+        <h3>Protocol coverage</h3>
+        <p style="color:var(--muted)">Ape Board supports hundreds of DeFi protocols — all major DEXs (Uniswap, PancakeSwap, SushiSwap, Curve, Balancer), lending platforms (Aave, Compound, Venus, Benqi), yield aggregators (Yearn, Beefy, Autofarm), and chain-native farms. If a protocol has a standard LP or staking interface, it's typically supported.</p>
+        <div class="kpi-badges"><span>100+ protocols</span><span>All major DEXs</span><span>Lending + farms</span></div>
+      </div>
+      <div class="mini">
+        <h3>Missing protocol?</h3>
+        <p style="color:var(--muted)">Very new protocols or niche chain-specific applications may not yet be indexed. Ape Board's community frequently requests new protocol additions. If a position isn't showing, check the official Ape Board Discord or GitHub for pending integrations — or manually track the protocol's position using its own interface while waiting for Ape Board support.</p>
+        <div class="kpi-badges"><span>Community requests</span><span>Regular additions</span><span>GitHub tracking</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="card" id="features">
+    <h2>Key Features: Portfolio Analytics, Impermanent Loss, and Pending Rewards</h2>
+
+    <div class="table-wrap">
+      <table aria-label="Ape Board key features">
+        <thead>
+          <tr><th>Feature</th><th>What it does</th><th>Why it matters</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi">
+            <td>Multi-wallet tracking</td>
+            <td>Add multiple wallet addresses to view all simultaneously or compare portfolios side-by-side</td>
+            <td>Essential for users managing multiple wallets or tracking shared portfolios (DAOs, partnerships)</td>
+          </tr>
+          <tr>
+            <td>Impermanent loss estimate</td>
+            <td>For each LP position, calculates estimated IL vs simply holding both tokens from position entry to current date</td>
+            <td>Quantifies the hidden cost of LP provision — shows whether fee income justifies the IL incurred</td>
+          </tr>
+          <tr class="hi">
+            <td>Pending reward aggregation</td>
+            <td>Shows all unclaimed farm and staking rewards across every protocol in one view, with current USD value</td>
+            <td>Prevents leaving rewards unclaimed for extended periods; helps time harvesting for gas efficiency</td>
+          </tr>
+          <tr>
+            <td>Portfolio history</td>
+            <td>Historical portfolio value chart showing net worth over time across all tracked chains and positions</td>
+            <td>Performance tracking — understand how your DeFi strategy performs vs simple hodling</td>
+          </tr>
+          <tr class="hi">
+            <td>Health factor monitoring</td>
+            <td>Real-time health factor display for all lending positions — colour-coded by risk level</td>
+            <td>Critical safety feature for leveraged lending users — early warning before liquidation threshold</td>
+          </tr>
+          <tr>
+            <td>Shareable portfolio links</td>
+            <td>Generate a shareable read-only link to your portfolio dashboard for transparency or collaboration</td>
+            <td>Useful for DAO treasury transparency, investment partnerships, or sharing performance publicly</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note cyan">
+      <strong>The pending rewards view is underused:</strong>
+      Many DeFi users leave significant value sitting in unclaimed farm rewards
+      without realising it. Ape Board's aggregated pending rewards panel —
+      showing all unclaimed tokens across every protocol in one USD total —
+      frequently reveals hundreds or thousands of dollars sitting idle.
+      Check this panel weekly and harvest when reward value justifies the gas cost.
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="card" id="how-to-use">
+    <h2>How to Use Ape Board: Complete Step-by-Step Walkthrough</h2>
+    <ol style="padding-left:1.3rem">
+      <li style="margin-bottom:.6rem"><strong>Navigate to apeboard.finance</strong> — bookmark the URL and verify the domain. Read-only portfolio trackers are occasionally targeted by phishing — ensure you're on the real site before connecting any wallet.</li>
+      <li style="margin-bottom:.6rem"><strong>Enter a wallet address or connect wallet</strong> — paste any public wallet address directly into the search field (no connection needed for read-only viewing), or use "Connect Wallet" for a smoother authenticated experience. The read-only address method is safest — no approvals or signing required.</li>
+      <li style="margin-bottom:.6rem"><strong>Select which chains to display</strong> — Ape Board defaults to showing all supported chains. For faster loading or a cleaner view, filter to only the chains where you hold positions.</li>
+      <li style="margin-bottom:.6rem"><strong>Review the portfolio summary</strong> — check the total value, 24h change, and the allocation bar showing breakdown by position type. This top-level view tells you your net worth and how it's distributed.</li>
+      <li style="margin-bottom:.6rem"><strong>Drill into LP positions</strong> — expand LP position cards to see impermanent loss data, token composition, and fee APR. Identify positions where IL is exceeding fee income — these may warrant closing or rebalancing.</li>
+      <li style="margin-bottom:.6rem"><strong>Check pending rewards</strong> — navigate to the rewards or farms section and note the pending USD value across all farms. Calculate whether reward value justifies a claim transaction's gas cost at current gas prices.</li>
+      <li style="margin-bottom:.6rem"><strong>Review lending health factors</strong> — for any active lending positions, verify health factors are comfortably above the liquidation threshold. A health factor below 1.5 on any position warrants immediate attention.</li>
+      <li><strong>Add multiple wallets if needed</strong> — use the multi-wallet feature to add all your active DeFi wallets for a consolidated view of your complete crypto net worth across every address.</li>
+    </ol>
+
+    <div class="note">
+      <strong>Save the URL with your address pre-populated:</strong>
+      Ape Board typically encodes the wallet address in the URL — bookmark the full URL after viewing your portfolio so you can return instantly without re-entering your address each session.
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="card" id="safety">
+    <h2>Privacy and Security: What Ape Board Can and Cannot See</h2>
+    <p>
+      Because Ape Board reads public blockchain data, it's important to understand
+      exactly what it can access — and to never confuse portfolio <em>viewing</em>
+      with portfolio <em>control</em>.
+    </p>
+
+    <div class="table-wrap">
+      <table aria-label="Privacy and security breakdown">
+        <thead>
+          <tr><th>What Ape Board CAN see</th><th>What Ape Board CANNOT do</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi">
+            <td class="ok">All tokens held in any public wallet address</td>
+            <td class="err">Move, transfer, or spend any of your tokens</td>
+          </tr>
+          <tr>
+            <td class="ok">All DeFi positions associated with that address</td>
+            <td class="err">Execute any transactions or approvals on your behalf</td>
+          </tr>
+          <tr class="hi">
+            <td class="ok">Pending unclaimed rewards from farms and staking</td>
+            <td class="err">Claim rewards — you must do this directly on the protocol</td>
+          </tr>
+          <tr>
+            <td class="ok">NFTs held by the address with public metadata</td>
+            <td class="err">Access your private key or seed phrase — these are never needed</td>
+          </tr>
+          <tr class="hi">
+            <td class="ok">Transaction history (publicly available on-chain)</td>
+            <td class="err">Know your identity — wallet addresses are pseudonymous</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Sharing your wallet address vs seed phrase:</strong>
+      Viewing your portfolio on Ape Board by entering your wallet address
+      is completely safe — your wallet address is public information on the blockchain.
+      Anyone can view any address's portfolio on Ape Board.
+      Your seed phrase and private key are different — these control your wallet
+      and must never be entered anywhere except your hardware wallet device.
+      Ape Board never asks for them.
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="card" id="comparison">
+    <h2>Ape Board vs DeBank vs Zapper vs Zerion: DeFi Portfolio Tracker Comparison</h2>
+
+    <div class="table-wrap">
+      <table aria-label="DeFi portfolio tracker comparison">
+        <thead>
+          <tr><th>Feature</th><th>Ape Board</th><th>DeBank</th><th>Zapper</th><th>Zerion</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi">
+            <td>Number of chains</td>
+            <td class="ok">20+ including alt chains</td>
+            <td class="ok">Many — comprehensive</td>
+            <td class="warn">Major EVM chains</td>
+            <td class="warn">Major EVM + some others</td>
+          </tr>
+          <tr>
+            <td>LP / farm tracking</td>
+            <td class="ok">Deep — IL estimates included</td>
+            <td class="ok">Excellent</td>
+            <td class="ok">Good</td>
+            <td class="ok">Good</td>
+          </tr>
+          <tr class="hi">
+            <td>Solana support</td>
+            <td class="ok">Yes</td>
+            <td class="ok">Yes</td>
+            <td class="warn">Limited</td>
+            <td class="warn">Limited</td>
+          </tr>
+          <tr>
+            <td>NFT portfolio</td>
+            <td class="ok">Yes — floor estimates</td>
+            <td class="ok">Yes</td>
+            <td class="ok">Yes</td>
+            <td class="ok">Yes</td>
+          </tr>
+          <tr class="hi">
+            <td>Read-only (no wallet connection)</td>
+            <td class="ok">Yes — paste any address</td>
+            <td class="ok">Yes</td>
+            <td class="warn">Limited without connection</td>
+            <td class="ok">Yes</td>
+          </tr>
+          <tr>
+            <td>Historical performance</td>
+            <td class="warn">Basic</td>
+            <td class="ok">Good</td>
+            <td class="ok">Good</td>
+            <td class="ok">Strong — with premium</td>
+          </tr>
+          <tr class="hi">
+            <td>Free tier</td>
+            <td class="ok">Fully free</td>
+            <td class="ok">Free (social features paid)</td>
+            <td class="ok">Free basic</td>
+            <td class="warn">Basic free / premium paid</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:1rem">
+      <strong>When to choose Ape Board:</strong> Ape Board's primary strengths are
+      its broad chain coverage (especially useful for users on smaller alt-chains),
+      Solana support, and its completely free no-registration read-only access.
+      DeBank is stronger for social features (following wallets, whale tracking)
+      and has a more polished interface on major chains.
+      Zerion offers the best historical performance analytics but with premium pricing.
+      For a quick, free, multi-chain overview — particularly if you're active on
+      alt-chains or Solana — Ape Board is a strong choice.
+    </div>
+  </section>
+
+  <!-- BEST PRACTICES -->
+  <section class="card" id="best-practices">
+    <h2>Best Practices for DeFi Portfolio Tracking with Ape Board</h2>
+    <ul style="padding-left:1.2rem">
+      <li style="margin-bottom:.55rem"><strong>Check Ape Board weekly, not daily</strong> — daily checking encourages reactive decision-making based on short-term price moves. A weekly review gives you the full picture for strategic adjustments without noise-driven reactions.</li>
+      <li style="margin-bottom:.55rem"><strong>Pay attention to the allocation breakdown bar first</strong> — before drilling into individual positions, the allocation bar tells you if your risk profile has shifted. If LP and farm positions now represent 80% of your portfolio, you have significant smart-contract and IL risk. Rebalancing starts with this top-level view.</li>
+      <li style="margin-bottom:.55rem"><strong>Set a personal health factor alert threshold</strong> — for any active lending positions, decide on a minimum acceptable health factor (e.g. 1.8) and check Ape Board immediately if you suspect prices have moved significantly. The lending panel is your first line of defence against unexpected liquidation.</li>
+      <li style="margin-bottom:.55rem"><strong>Use the pending rewards view to optimise harvest timing</strong> — don't harvest every time a few dollars accumulate. Wait until pending reward value is at least 5–10× the gas cost of claiming. On Ethereum mainnet, this might mean waiting for $50–$100 in pending rewards; on L2s or BSC, $5–$10 may be sufficient.</li>
+      <li style="margin-bottom:.55rem"><strong>Track all wallets in one view</strong> — if you use multiple wallets for different strategies (one for DeFi farming, one for long-term holdings, one for NFTs), add all of them to Ape Board for a consolidated net worth view. Siloed tracking creates blind spots in your total portfolio risk.</li>
+      <li><strong>Verify unexpected values directly on-chain</strong> — if Ape Board shows a position value that seems wrong (much higher or lower than expected), verify directly on the protocol's own interface or Etherscan. Ape Board's price feeds can occasionally lag or misvalue illiquid positions.</li>
+    </ul>
+  </section>
+
+  <!-- TROUBLESHOOTING -->
+  <section class="card" id="troubleshooting">
+    <h2>Troubleshooting Ape Board: Missing Positions, Wrong Values, Unsupported Protocols</h2>
+
+    <h3>"My LP position isn't showing on Ape Board"</h3>
+    <ul style="padding-left:1.2rem">
+      <li>First, verify the chain is selected in Ape Board's chain filter — it's easy to accidentally filter out the chain where the position lives. Ensure all relevant chains are toggled on in the settings.</li>
+      <li>The protocol may not yet be supported. Check Ape Board's official Discord or GitHub issues for your specific protocol — if it's commonly requested, it may already be in development. In the meantime, track the position directly on the protocol's interface.</li>
+      <li>Very new positions may take a few minutes to index. If you just entered the position, wait 10–15 minutes and refresh.</li>
+    </ul>
+
+    <h3>"Ape Board shows the wrong value for my position"</h3>
+    <ul style="padding-left:1.2rem">
+      <li>Price feeds for low-liquidity or newly listed tokens may be stale or unavailable. Ape Board may show $0 or an incorrect value for tokens without reliable price data — verify on CoinGecko or the token's primary DEX for the current price.</li>
+      <li>For LP positions, the value shown is the current market value of your position — not your entry price. If the displayed value is lower than what you deposited, that reflects market movement and/or impermanent loss, not a tracking error.</li>
+    </ul>
+
+    <h3>"My wallet shows zero balance even though I have positions"</h3>
+    <ul style="padding-left:1.2rem">
+      <li>Confirm you've entered the correct wallet address — even a single character error shows a different (usually empty) wallet. Double-check the address against what's shown in your wallet app.</li>
+      <li>Ensure the correct chain is selected. Addresses on different EVM chains look identical but hold different assets — if you're checking a BNB Chain wallet but Ape Board is set to Ethereum only, you'll see nothing.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Ape Board is a viewer, not the source of truth:</strong>
+      For any discrepancy, the on-chain record via the relevant block explorer
+      (Etherscan, BscScan, Polygonscan) is always authoritative.
+      Ape Board reads and displays this data — but the explorer is ground truth.
+    </div>
+  </section>
+
+  <!-- EEAT -->
+  <section class="eeat" id="eeat" aria-labelledby="eeat-title">
+    <h2 id="eeat-title">Ape Board: Authoritative References &amp; External Sources</h2>
+
+    <h3>Ape Board — Official Sources</h3>
+    <ul style="padding-left:1.2rem">
+      <li><a href="https://apeboard.finance/" target="_blank" rel="noopener nofollow">Ape Board — Official Dashboard</a></li>
+      <li><a href="https://github.com/ape-board" target="_blank" rel="noopener nofollow">Ape Board — GitHub</a></li>
+    </ul>
+
+    <h3>Comparable Portfolio Trackers</h3>
+    <ul style="padding-left:1.2rem">
+      <li><a href="https://debank.com/" target="_blank" rel="noopener nofollow">DeBank — Multi-Chain DeFi Portfolio Tracker</a></li>
+      <li><a href="https://zapper.xyz/" target="_blank" rel="noopener nofollow">Zapper — DeFi Dashboard</a></li>
+      <li><a href="https://zerion.io/" target="_blank" rel="noopener nofollow">Zerion — DeFi Portfolio &amp; Analytics</a></li>
+    </ul>
+
+    <h3>On-Chain Verification</h3>
+    <ul style="padding-left:1.2rem">
+      <li><a href="https://etherscan.io/" target="_blank" rel="noopener nofollow">Etherscan — Ethereum Portfolio Verification</a></li>
+      <li><a href="https://bscscan.com/" target="_blank" rel="noopener nofollow">BscScan — BNB Chain Portfolio Verification</a></li>
+      <li><a href="https://defillama.com/" target="_blank" rel="noopener nofollow">DeFiLlama — Protocol TVL &amp; DeFi Analytics</a></li>
+    </ul>
+
+    <div class="note" style="margin-top:1.2rem">
+      <strong>About:</strong> Prepared by Crypto Finance Experts as a practical, SEO-oriented knowledge base for
+      <em>Ape Board</em>: multi-chain DeFi portfolio tracking, position types, impermanent loss, pending rewards, lending health factors, and security.
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" style="margin-top:0;border-top:none;padding-top:0">Ape Board: Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f1" id="b1">
+        <h3>What is Ape Board and what does it track?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f1" class="faq-content" role="region" aria-labelledby="b1">
+        <p>Ape Board is a free, read-only multi-chain DeFi portfolio tracker that aggregates all your positions across 20+ blockchains into a single dashboard. It tracks wallet token holdings, LP positions on DEXs (with impermanent loss estimates), active yield farms and staking positions (with pending rewards), lending and borrowing on money market protocols (with health factors), and NFT holdings with floor price estimates. Simply enter your wallet address and it pulls all positions automatically from on-chain data.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f2" id="b2">
+        <h3>Is Ape Board safe to use? Does it need access to my wallet?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f2" class="faq-content" role="region" aria-labelledby="b2">
+        <p>Ape Board is safe because it only reads public blockchain data — it cannot move funds, execute transactions, or access your private keys. You can use the full dashboard by simply entering your wallet address (no connection required). Your wallet address is public information — anyone can enter it. The only thing Ape Board displays is data already publicly visible on the blockchain. It never asks for your seed phrase or private key, and it cannot initiate any transaction on your behalf.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f3" id="b3">
+        <h3>How does Ape Board calculate impermanent loss?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f3" class="faq-content" role="region" aria-labelledby="b3">
+        <p>For each LP position, Ape Board estimates impermanent loss by comparing your current LP position value against what you would hold if you had simply kept the original tokens at the time you entered the position. It tracks the initial token ratio and amounts at entry, then calculates the difference between current LP redemption value and current hold value. A negative number means your LP position is worth less than simply holding both tokens would have been — the IL exceeds fee income earned.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f4" id="b4">
+        <h3>Which chains does Ape Board support?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f4" class="faq-content" role="region" aria-labelledby="b4">
+        <p>Ape Board supports 20+ blockchains including Ethereum, BNB Chain, Polygon, Arbitrum, Optimism, Avalanche, Fantom, Solana, Cronos, Harmony, Moonriver, Aurora, Celo, Gnosis Chain, Base, and others. This breadth — particularly including Solana and several smaller EVM chains — is one of Ape Board's key advantages over competitors that focus primarily on major EVM chains. Check the official Ape Board interface for the current full chain list as support expands.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f5" id="b5">
+        <h3>Why doesn't Ape Board show one of my DeFi positions?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f5" class="faq-content" role="region" aria-labelledby="b5">
+        <p>Missing positions are usually caused by: (1) the protocol isn't yet integrated — Ape Board supports hundreds of protocols but not every DeFi application; (2) the chain is filtered out in your view settings — check that all relevant chains are toggled on; (3) the position was just opened — allow 10–15 minutes for new positions to be indexed; (4) the position uses a non-standard interface that Ape Board hasn't mapped. Check Ape Board's GitHub or Discord for your specific protocol's integration status.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f6" id="b6">
+        <h3>Can I track multiple wallets on Ape Board?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f6" class="faq-content" role="region" aria-labelledby="b6">
+        <p>Yes — Ape Board supports adding multiple wallet addresses to view simultaneously or compare. This is useful for users with multiple DeFi wallets (e.g. a farming wallet, a long-term holding wallet, and an NFT wallet) who want to see their consolidated net worth. It's also used for tracking DAO treasuries, whale wallets, or friend portfolios. Each address displays its complete multi-chain DeFi position breakdown.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f7" id="b7">
+        <h3>How is Ape Board different from DeBank?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f7" class="faq-content" role="region" aria-labelledby="b7">
+        <p>Both are multi-chain DeFi portfolio trackers with similar core functionality. Key differences: Ape Board has strong Solana support and broader alt-chain coverage; DeBank has a more polished interface, richer social features (follow wallets, whale tracking, activity feed), and is generally considered more refined for major EVM chains. Ape Board is fully free with no account needed; DeBank has both free and premium tiers. Many active DeFi users check both — using Ape Board for quick multi-chain overview and DeBank for deeper analytics on major chains.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f8" id="b8">
+        <h3>Does Ape Board show historical portfolio performance?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f8" class="faq-content" role="region" aria-labelledby="b8">
+        <p>Ape Board includes basic historical portfolio value charting — showing how your total portfolio value has changed over time. This is useful for understanding overall performance trends. The historical view is less detailed than dedicated analytics platforms like Zerion (which offers more granular performance metrics in its premium tier). For Ape Board's target use case — getting a quick, comprehensive multi-chain overview — the historical feature is sufficient for most users' needs.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded="false" aria-controls="f9" id="b9">
+        <h3>What should I do if my health factor is low on Ape Board?</h3><span class="faq-plus">+</span>
+      </button>
+      <div id="f9" class="faq-content" role="region" aria-labelledby="b9">
+        <p>If Ape Board shows a health factor below 1.5 on any lending position, act immediately — don't use Ape Board for this, go directly to the protocol (Aave, Compound, Venus, etc.). You have three options: (1) repay some of your borrowed amount to reduce debt and improve health factor; (2) supply additional collateral to increase the collateral-to-debt ratio; (3) close the position entirely by repaying the full debt and withdrawing collateral. Never manage a low health factor from Ape Board — it's a viewer only. Act on the protocol directly.</p>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="container" role="contentinfo" style="padding:2.5rem 0; border-top:1px solid var(--line); margin-top:2rem">
+  <p style="color:var(--dim); font-size:.93rem">© 2026 Ape Board Guide. Educational content with a security-first operational focus. Not financial advice.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-button').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        const c = document.getElementById(b.getAttribute('aria-controls'));
+        c.classList.remove('open'); c.style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        const content = document.getElementById(btn.getAttribute('aria-controls'));
+        content.classList.add('open');
+        content.style.maxHeight = content.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
